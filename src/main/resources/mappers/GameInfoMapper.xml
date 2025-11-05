@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="cn.edu.neusoft.mall.mapper.GameInfoMapper">
+
+    <!-- 查询所有游戏 -->
+    <select id="selectAllGames" resultType="cn.edu.neusoft.mall.entity.GamesInfo">
+        SELECT * FROM games_info
+    </select>
+
+    <!-- 根据 typeId 查询游戏 -->
+    <select id="selectByTypeId" parameterType="string" resultType="cn.edu.neusoft.mall.entity.GamesInfo">
+        SELECT * FROM games_info WHERE type_id = #{typeId}
+    </select>
+
+    <!-- 根据 yearId 查询游戏（按年份） -->
+    <select id="selectByYearId" parameterType="date" resultType="cn.edu.neusoft.mall.entity.GamesInfo">
+        SELECT * FROM games_info WHERE DATE_FORMAT(release_date, '%Y') = DATE_FORMAT(#{yearId}, '%Y')
+    </select>
+
+    <!-- 根据 platformId 查询游戏 -->
+    <select id="selectByPlatformId" parameterType="string" resultType="cn.edu.neusoft.mall.entity.GamesInfo">
+        SELECT * FROM games_info WHERE platform = #{platformId}
+    </select>
+
+    <!-- 组合查询：支持 typeId + yearId + platformId -->
+    <select id="selectByCriteria" resultType="cn.edu.neusoft.mall.entity.GamesInfo">
+        SELECT *
+        FROM games_info
+        WHERE 1=1
+        <if test="typeId != null and typeId != ''">
+            AND type_id = #{typeId}
+        </if>
+        <if test="yearId != null and yearId != ''">
+            AND DATE_FORMAT(release_date, '%Y') = DATE_FORMAT(#{yearId}, '%Y')
+        </if>
+        <if test="platformId != null and platformId != ''">
+            AND platform = #{platformId}
+        </if>
+    </select>
+
+</mapper>
